@@ -1,6 +1,8 @@
 package com.robert.SpringAIDemo.Controller;
 
+import ch.qos.logback.core.net.server.Client;
 import org.springframework.ai.anthropic.AnthropicChatModel;
+import org.springframework.ai.chat.client.ChatClient;
 import org.springframework.ai.openai.OpenAiChatModel;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.CrossOrigin;
@@ -11,15 +13,18 @@ import org.springframework.web.bind.annotation.RequestMapping;
 @CrossOrigin("*")
 public class AnthropicController {
 
-    private AnthropicChatModel anthropicChatModel;
+    private ChatClient chatClient;
 
     public AnthropicController(AnthropicChatModel anthropicChatModel) {
-        this.anthropicChatModel = anthropicChatModel;
+        this.chatClient = ChatClient.create(anthropicChatModel);
     }
 
     public ResponseEntity<String> getAnswerFromAI(@PathVariable String message) {
 
-        String response = anthropicChatModel.call(message);
+        String response = chatClient
+                .prompt(message)
+                .call()
+                .content();
 
         return ResponseEntity.ok(response);
     }
