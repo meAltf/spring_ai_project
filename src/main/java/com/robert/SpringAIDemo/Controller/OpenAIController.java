@@ -6,7 +6,7 @@ import org.springframework.web.bind.annotation.CrossOrigin;
 import org.springframework.web.bind.annotation.PathVariable;
 import org.springframework.web.bind.annotation.RequestMapping;
 
-@RequestMapping("/api/model")
+@RequestMapping("/api/openai")
 @CrossOrigin("*")
 public class OpenAIController {
 
